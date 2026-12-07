@@ -161,7 +161,7 @@ footer{border-top:1px solid var(--line);padding:30px 20px;text-align:center;colo
 
 <nav id="nav"><div class="w">
   <a class="logo" href="#"><i>🛵</i>BengkelPro</a>
-  <a class="btn" href="#harga" data-beli>Pesan Sekarang</a>
+  <a class="btn" href="#harga">Pesan Sekarang</a>
 </div></nav>
 
 <header class="hero" style="overflow:hidden">
@@ -171,7 +171,7 @@ footer{border-top:1px solid var(--line);padding:30px 20px;text-align:center;colo
     <h1 class="rv" style="--d:.08s">Bengkel rapi,<br>pelanggan puas,<br><span class="grad">omzet terpantau.</span></h1>
     <p class="lead rv" style="margin-top:22px;--d:.16s">Kasir, stok sparepart, riwayat servis per plat, nota WhatsApp, dan laporan. Semua ada di satu aplikasi yang jalan di HP dan laptop.</p>
     <div class="cta rv" style="--d:.24s">
-      <a class="btn" href="#harga" data-beli>Lihat Penawaran →</a>
+      <a class="btn" href="#harga">Lihat Penawaran →</a>
       <a class="btn ghost" href="#demo">▶ Tonton Demo</a>
     </div>
     <div class="hero-mock rv" style="--d:.3s">
@@ -317,12 +317,13 @@ footer{border-top:1px solid var(--line);padding:30px 20px;text-align:center;colo
 <script>
 /* ===== ISI SEBELUM DIPAKAI ===== */
 var HARGA = 'Rp 2.500.000';
-var LINK_BELI = '#';            // link checkout OrderHero (kosong = tombol memakai WhatsApp)
+var LINK_PUTUS = 'https://apmdigital.orderhero.id/form/bengkelpro-beli-putus';
+var LINK_BULANAN = 'https://apmdigital.orderhero.id/form/bengkelpro-bulanan';
 var KONTAK = 'WhatsApp 0877-9388-7453 · apmdigital69@gmail.com';
 var WA = '6287793887453';
 /* =============================== */
 document.getElementById('kontak').textContent = KONTAK;
-[].forEach.call(document.querySelectorAll('[data-beli]'), function (a) { a.href = LINK_BELI !== '#' ? LINK_BELI : 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Halo APM Digital, saya mau pesan BengkelPro paket ' + (a.getAttribute('data-paket') || 'Beli Putus Rp 2.500.000')); a.target = '_blank'; a.rel = 'noopener'; });
+[].forEach.call(document.querySelectorAll('[data-beli]'), function (a) { a.href = /Bulanan/.test(a.getAttribute('data-paket') || '') ? LINK_BULANAN : LINK_PUTUS; a.target = '_blank'; a.rel = 'noopener'; });
 
 /* reveal saat scroll */
 var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .12 });
