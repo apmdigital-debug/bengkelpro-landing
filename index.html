@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BengkelPro — Aplikasi Kasir, Stok &amp; Servis untuk Bengkel</title>
+<meta name="description" content="Kasir, stok sparepart, riwayat servis per plat, nota WhatsApp dan laporan dalam satu aplikasi. Bayar sekali, tanpa langganan bulanan.">
+<meta name="theme-color" content="#0b1220">
+<meta property="og:title" content="BengkelPro — Aplikasi Bengkel Lengkap">
+<meta property="og:description" content="Kasir, stok, servis, dan laporan bengkel dalam satu aplikasi. Bayar sekali.">
+<meta property="og:image" content="assets/dasbor.webp">
+<style>
+:root{--bg:#0b1220;--bg2:#0f1a30;--ink:#0f172a;--tx:#e6ecf8;--mut:#9fb0cf;--line:rgba(255,255,255,.1);--pri:#3b82f6;--pri2:#1d4ed8;--acc:#fbbf24;--ok:#22c55e;--card:rgba(255,255,255,.05)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{overflow-x:clip;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6;font-size:17px;overflow-x:hidden}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:84px 0;position:relative}
+h1{font-size:clamp(34px,6.4vw,66px);line-height:1.08;letter-spacing:-.03em;font-weight:900}
+h2{font-size:clamp(26px,4.4vw,42px);line-height:1.15;letter-spacing:-.02em;font-weight:850;margin-bottom:14px}
+h3{font-size:19px;margin-bottom:6px}
+.lead{color:var(--mut);font-size:clamp(17px,2.2vw,20px);max-width:620px}
+.grad{background:linear-gradient(90deg,#60a5fa,#fbbf24);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-bottom:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#111827;font-weight:850;font-size:18px;padding:16px 30px;border-radius:14px;text-decoration:none;box-shadow:0 10px 30px rgba(245,158,11,.35);position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s;border:0;cursor:pointer}
+.btn:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(245,158,11,.5)}
+.btn:after{content:"";position:absolute;top:0;left:-70%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:kilau 3.2s infinite}
+@keyframes kilau{0%,60%{left:-70%}100%{left:130%}}
+.btn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.35);box-shadow:none}
+.btn.ghost:after{display:none}
+.btn.ghost:hover{background:rgba(255,255,255,.08)}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:14px 0;transition:background .3s,backdrop-filter .3s}
+nav.sc{background:rgba(11,18,32,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:900;font-size:21px;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#3b82f6,#1d4ed8);display:grid;place-items:center;font-style:normal;font-size:18px}
+nav .btn{padding:10px 20px;font-size:15px;border-radius:11px}
+
+/* hero */
+.hero{padding:132px 0 70px;overflow:hidden;overflow:clip;background:radial-gradient(1000px 520px at 78% 8%,rgba(59,130,246,.35),transparent 60%),radial-gradient(700px 400px at 5% 90%,rgba(251,191,36,.14),transparent 60%),var(--bg)}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;animation:melayang 12s ease-in-out infinite;pointer-events:none}
+.orb.a{width:340px;height:340px;background:#2563eb;top:60px;right:0}
+.orb.b{width:260px;height:260px;background:#f59e0b;bottom:-60px;left:0;animation-delay:-5s;opacity:.28}
+@keyframes melayang{0%,100%{transform:translate(0,0)}50%{transform:translate(-30px,40px)}}
+.hero .w{position:relative;z-index:2}
+.pil{display:inline-flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 16px;font-size:14px;color:var(--mut);margin-bottom:22px}
+.pil b{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(34,197,94,.7);animation:denyut 2s infinite}
+@keyframes denyut{70%{box-shadow:0 0 0 10px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.hero-mock{margin-top:56px;perspective:1400px;position:relative}
+.frame{border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 90px rgba(0,0,0,.55);background:#fff;transform:rotateX(9deg);transform-origin:50% 0;transition:transform .2s ease-out}
+.frame .bar{height:30px;background:#e5e9f2;display:flex;align-items:center;gap:7px;padding:0 14px}
+.frame .bar i{width:11px;height:11px;border-radius:50%;background:#f87171}.frame .bar i:nth-child(2){background:#fbbf24}.frame .bar i:nth-child(3){background:#4ade80}
+.frame img{width:100%}
+.phone{position:absolute;right:-6px;bottom:-40px;width:19%;min-width:120px;border-radius:26px;border:6px solid #111827;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.6);background:#fff;animation:ayun 6s ease-in-out infinite}
+@keyframes ayun{0%,100%{transform:translateY(0) rotate(2deg)}50%{transform:translateY(-16px) rotate(-1deg)}}
+.chip{position:absolute;background:rgba(15,26,48,.92);border:1px solid var(--line);border-radius:14px;padding:10px 16px;font-size:14px;font-weight:700;backdrop-filter:blur(8px);box-shadow:0 14px 34px rgba(0,0,0,.4);animation:ayun 7s ease-in-out infinite}
+.chip.c1{left:-8px;top:18%;animation-delay:-2s}.chip.c2{left:6%;bottom:6%;animation-delay:-4s}
+.chip small{display:block;color:var(--mut);font-weight:500}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-top:40px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;text-align:center}
+.stat b{display:block;font-size:42px;font-weight:900;letter-spacing:-.03em;background:linear-gradient(135deg,#fff,#93c5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--mut);font-size:15px}
+
+/* marquee */
+.marq{overflow:hidden;border-block:1px solid var(--line);padding:16px 0;background:var(--bg2);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marq div{display:flex;gap:44px;width:max-content;animation:geser 36s linear infinite;color:var(--mut);font-weight:700;font-size:17px;white-space:nowrap}
+@keyframes geser{to{transform:translateX(-50%)}}
+
+/* masalah */
+.masalah{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:30px}
+.mc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;transition:transform .3s,border-color .3s}
+.mc:hover{transform:translateY(-6px);border-color:rgba(248,113,113,.5)}
+.mc .e{font-size:30px;margin-bottom:10px}
+.mc p{color:var(--mut);font-size:15.5px}
+
+/* video */
+.vwrap{margin-top:34px;position:relative;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.16);box-shadow:0 40px 90px rgba(0,0,0,.5);background:#000}
+.vwrap video{width:100%;aspect-ratio:16/9;object-fit:cover}
+.play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,rgba(11,18,32,.15),rgba(11,18,32,.55));cursor:pointer;transition:opacity .3s}
+.play span{width:92px;height:92px;border-radius:50%;background:linear-gradient(135deg,#fbbf24,#f59e0b);display:grid;place-items:center;font-size:34px;color:#111;padding-left:6px;box-shadow:0 0 0 0 rgba(251,191,36,.6);animation:denyut2 2.2s infinite}
+@keyframes denyut2{70%{box-shadow:0 0 0 28px rgba(251,191,36,0)}100%{box-shadow:0 0 0 0 rgba(251,191,36,0)}}
+.vwrap.jalan .play{opacity:0;pointer-events:none}
+.note{color:var(--mut);font-size:14px;margin-top:12px;text-align:center}
+
+/* fitur tab */
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 22px}
+.tab{font:inherit;font-weight:700;font-size:15px;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:10px 20px;cursor:pointer;transition:all .25s}
+.tab:hover{color:#fff}
+.tab.on{background:var(--pri2);color:#fff;border-color:var(--pri);box-shadow:0 8px 24px rgba(59,130,246,.4)}
+.panel{display:grid;grid-template-columns:1fr 1.5fr;gap:34px;align-items:center}
+.panel .txt{animation:masuk .5s both}
+.panel ul{list-style:none;margin-top:16px}
+.panel li{padding:7px 0 7px 30px;position:relative;color:var(--mut)}
+.panel li:before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:900}
+.panel .shot{animation:masuk .6s both}
+@keyframes masuk{from{opacity:0;transform:translateY(20px) scale(.98)}to{opacity:1;transform:none}}
+@media(max-width:860px){.panel{grid-template-columns:1fr}}
+
+/* grid fitur */
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-top:34px}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;position:relative;overflow:hidden;transition:transform .3s,border-color .3s}
+.fc:before{content:"";position:absolute;inset:-1px;border-radius:inherit;background:radial-gradient(260px 120px at var(--x,50%) var(--y,0),rgba(59,130,246,.25),transparent 70%);opacity:0;transition:opacity .3s}
+.fc:hover{transform:translateY(-6px);border-color:rgba(96,165,250,.5)}
+.fc:hover:before{opacity:1}
+.fc>*{position:relative}
+.fc .e{font-size:30px;margin-bottom:10px}
+.fc p{color:var(--mut);font-size:15.5px}
+
+/* langkah */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:34px;counter-reset:s}
+.st{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;position:relative}
+.st:before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#3b82f6,#1d4ed8);font-weight:900;margin-bottom:14px}
+.st p{color:var(--mut);font-size:15.5px}
+
+/* harga */
+.harga{background:radial-gradient(700px 360px at 50% 0,rgba(59,130,246,.25),transparent 70%),var(--bg2)}
+.pbox{max-width:540px;margin:34px auto 0;border-radius:26px;padding:3px;background:linear-gradient(135deg,#60a5fa,#fbbf24,#60a5fa);background-size:200% 200%;animation:alir 5s linear infinite}
+@keyframes alir{to{background-position:200% 0}}
+.pin{background:#0d1626;border-radius:24px;padding:36px 30px;text-align:center}
+.pin .b{font-size:clamp(40px,8vw,58px);font-weight:900;letter-spacing:-.03em;margin:6px 0 4px}
+.pin ul{list-style:none;text-align:left;margin:22px 0 26px}
+.pin li{padding:8px 0 8px 32px;position:relative;border-bottom:1px solid var(--line)}
+.pin li:before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:900}
+.pin .btn{width:100%;justify-content:center}
+
+/* faq */
+.faq{max-width:780px;margin:30px auto 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-top:12px;transition:border-color .3s}
+details[open]{border-color:rgba(96,165,250,.5)}
+summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:24px;line-height:1;color:var(--acc);transition:transform .3s}
+details[open] summary:after{transform:rotate(45deg)}
+details p{color:var(--mut);margin-top:10px;font-size:16px}
+
+.final{text-align:center;overflow:hidden;background:radial-gradient(800px 400px at 50% 100%,rgba(251,191,36,.18),transparent 70%),var(--bg)}
+footer{border-top:1px solid var(--line);padding:30px 20px;text-align:center;color:var(--mut);font-size:14px}
+.stick{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 14px;background:rgba(11,18,32,.92);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:none;transform:translateY(100%);transition:transform .35s}
+.stick.on{transform:none}
+.stick .btn{width:100%;justify-content:center;padding:13px;font-size:17px}
+@media(max-width:700px){.stick{display:block}body{padding-bottom:74px}section{padding:60px 0}.phone{display:none}.chip{display:none}.hero{padding-top:110px}.frame{transform:none!important}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.rv.kiri{transform:translateX(-40px)}.rv.kanan{transform:translateX(40px)}
+.rv.kiri.in,.rv.kanan.in{transform:none}
+.prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#3b82f6,#fbbf24);z-index:99}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.frame{transform:none}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+
+<nav id="nav"><div class="w">
+  <a class="logo" href="#"><i>🛵</i>BengkelPro</a>
+  <a class="btn" href="#harga" data-beli>Pesan Sekarang</a>
+</div></nav>
+
+<header class="hero" style="overflow:hidden">
+  <div class="orb a"></div><div class="orb b"></div>
+  <div class="w">
+    <div class="pil rv"><b></b> Aplikasi bengkel lengkap · bayar sekali</div>
+    <h1 class="rv" style="--d:.08s">Bengkel rapi,<br>pelanggan puas,<br><span class="grad">omzet terpantau.</span></h1>
+    <p class="lead rv" style="margin-top:22px;--d:.16s">Kasir, stok sparepart, riwayat servis per plat, nota WhatsApp, dan laporan. Semua ada di satu aplikasi yang jalan di HP dan laptop.</p>
+    <div class="cta rv" style="--d:.24s">
+      <a class="btn" href="#harga" data-beli>Lihat Penawaran →</a>
+      <a class="btn ghost" href="#demo">▶ Tonton Demo</a>
+    </div>
+    <div class="hero-mock rv" style="--d:.3s">
+      <div class="chip c1">🧾 Nota terkirim<small>ke WhatsApp pelanggan</small></div>
+      <div class="frame" id="frame"><div class="bar"><i></i><i></i><i></i></div><img src="assets/dasbor.webp" alt="Dasbor BengkelPro" width="1200" height="750"></div>
+      <div class="phone"><img src="assets/hp-kasir.webp" alt="Kasir BengkelPro di HP" width="390" height="844"></div>
+      <div class="chip c2">⚠️ Stok menipis<small>V-Belt &amp; Aki</small></div>
+    </div>
+  </div>
+</header>
+
+<div class="marq" aria-hidden="true"><div>
+  <span>🧾 Kasir &amp; POS</span><span>📦 Stok sparepart</span><span>🛵 Riwayat servis per plat</span><span>💬 Nota WhatsApp</span><span>💳 QRIS &amp; tagihan</span><span>📊 Laporan &amp; laba</span><span>👷 Komisi mekanik</span><span>🖨️ Struk thermal</span>
+  <span>🧾 Kasir &amp; POS</span><span>📦 Stok sparepart</span><span>🛵 Riwayat servis per plat</span><span>💬 Nota WhatsApp</span><span>💳 QRIS &amp; tagihan</span><span>📊 Laporan &amp; laba</span><span>👷 Komisi mekanik</span><span>🖨️ Struk thermal</span>
+</div></div>
+
+<section>
+  <div class="w">
+    <span class="eyebrow rv">Kenal masalah ini?</span>
+    <h2 class="rv">Buku catatan tidak bisa<br>memberi tahu stok yang habis.</h2>
+    <div class="masalah">
+      <div class="mc rv" style="--d:.0s"><div class="e">📉</div><h3>Stok tidak cocok</h3><p>Oli dan sparepart habis baru ketahuan saat pelanggan sudah menunggu.</p></div>
+      <div class="mc rv" style="--d:.1s"><div class="e">📒</div><h3>Riwayat servis hilang</h3><p>"Terakhir ganti kampas kapan?" Anda harus membolak-balik buku.</p></div>
+      <div class="mc rv" style="--d:.2s"><div class="e">🤷</div><h3>Omzet tidak jelas</h3><p>Kasir dan mekanik mencatat sendiri-sendiri, laba harian sulit dihitung.</p></div>
+      <div class="mc rv" style="--d:.3s"><div class="e">⏰</div><h3>Tagihan terlupa</h3><p>Pelanggan langganan lupa ditagih karena tidak ada pengingat.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--bg2)" id="demo">
+  <div class="w" style="text-align:center">
+    <span class="eyebrow rv">Demo langsung</span>
+    <h2 class="rv">Lihat BengkelPro bekerja<br>dalam 43 detik</h2>
+    <p class="lead rv" style="margin:0 auto">Dari input transaksi kasir sampai laporan. Ini rekaman aplikasi sungguhan.</p>
+    <div class="vwrap rv" id="vwrap">
+      <video id="vid" src="assets/demo.mp4" poster="assets/poster.jpg" playsinline muted loop preload="metadata"></video>
+      <div class="play" id="play"><span>▶</span></div>
+    </div>
+    <p class="note">Nama pelanggan dan angka pada demo adalah data contoh.</p>
+  </div>
+</section>
+
+<section>
+  <div class="w">
+    <span class="eyebrow rv">Tampilan fitur</span>
+    <h2 class="rv">Semua yang bengkel butuhkan,<br>dalam tampilan yang mudah.</h2>
+    <div class="tabs rv" id="tabs"></div>
+    <div class="panel" id="panel"></div>
+  </div>
+</section>
+
+<section style="background:var(--bg2)">
+  <div class="w">
+    <span class="eyebrow rv">Lebih lengkap</span>
+    <h2 class="rv">Dan masih banyak lagi.</h2>
+    <div class="fg">
+      <div class="fc rv"><div class="e">💬</div><h3>Nota &amp; pengingat WhatsApp</h3><p>Kirim nota ke pelanggan. Pesanan dari WhatsApp tercatat rapi.</p></div>
+      <div class="fc rv" style="--d:.08s"><div class="e">💳</div><h3>QRIS &amp; kwitansi ber-QR</h3><p>Tagihan bernominal, bukti bayar, dan kwitansi yang sulit dipalsukan.</p></div>
+      <div class="fc rv" style="--d:.16s"><div class="e">🖨️</div><h3>Struk thermal 58/80 mm</h3><p>Cetak lewat Bluetooth, aplikasi RawBT, atau PDF dari browser.</p></div>
+      <div class="fc rv"><div class="e">👷</div><h3>Komisi mekanik</h3><p>Hitung komisi tiap mekanik otomatis dari transaksi jasa.</p></div>
+      <div class="fc rv" style="--d:.08s"><div class="e">🪪</div><h3>Kartu member</h3><p>Pelanggan tetap dapat kartu member dan riwayat kendaraan.</p></div>
+      <div class="fc rv" style="--d:.16s"><div class="e">🔐</div><h3>Peran &amp; keamanan</h3><p>Pemilik, kasir, dan mekanik punya akses berbeda. Data di Google Sheets milik Anda.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="w">
+    <span class="eyebrow rv">Cara mulai</span>
+    <h2 class="rv">Tiga langkah, tanpa perlu bisa coding.</h2>
+    <div class="steps">
+      <div class="st rv"><h3>Pesan &amp; terima paket</h3><p>Setelah bayar, Anda menerima berkas aplikasi, panduan, dan kode aktivasi.</p></div>
+      <div class="st rv" style="--d:.1s"><h3>Pasang ikuti panduan</h3><p>Salin-tempel berkas ke akun Google Anda dan unggah tampilan ke GitHub Pages.</p></div>
+      <div class="st rv" style="--d:.2s"><h3>Aktifkan &amp; pakai</h3><p>Masukkan kode aktivasi, atur nama bengkel, tambah kasir dan mekanik.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="harga" id="harga">
+  <div class="w" style="text-align:center">
+    <span class="eyebrow rv">Penawaran</span>
+    <h2 class="rv">Bayar sekali. Pakai terus.</h2>
+    <div class="pbox rv"><div class="pin">
+      <div style="color:var(--mut)">Harga paket lengkap</div>
+      <div class="b grad" id="harga-teks">Rp 000.000</div>
+      <ul>
+        <li>Aplikasi BengkelPro lengkap + kode aktivasi</li>
+        <li>Panduan pemasangan langkah demi langkah</li>
+        <li>Tanpa biaya bulanan untuk aplikasinya</li>
+        <li>Data tersimpan di akun Google Anda sendiri</li>
+      </ul>
+      <a class="btn" href="#" data-beli>Pesan Sekarang →</a>
+      <p style="color:var(--mut);font-size:14px;margin-top:14px">Kode aktivasi dikirim lewat email setelah pembayaran terkonfirmasi.</p>
+    </div></div>
+  </div>
+</section>
+
+<section>
+  <div class="w">
+    <h2 class="rv" style="text-align:center">Pertanyaan yang sering muncul</h2>
+    <div class="faq">
+      <details class="rv"><summary>Saya tidak paham teknis, apakah bisa memasang sendiri?</summary><p>Panduan dibuat untuk orang awam dan berisi langkah salin-tempel. Anda tidak perlu menulis kode. Siapkan akun Google dan akun GitHub (gratis).</p></details>
+      <details class="rv"><summary>Apakah ada biaya bulanan?</summary><p>Tidak untuk aplikasinya. Layanan Google dan GitHub yang dipakai punya paket gratis. Pengiriman WhatsApp otomatis memakai layanan pihak ketiga (Fonnte) yang berbayar dan bersifat opsional.</p></details>
+      <details class="rv"><summary>Satu kode bisa dipakai untuk berapa bengkel?</summary><p>Satu kode untuk satu bengkel dan tidak bisa dipindah ke bengkel lain.</p></details>
+      <details class="rv"><summary>Bisa dipakai di HP?</summary><p>Bisa. Aplikasi dibuka lewat browser dan dapat dipasang ke layar utama HP seperti aplikasi biasa.</p></details>
+      <details class="rv"><summary>Printer apa yang didukung?</summary><p>Printer thermal 58 mm dan 80 mm lewat Bluetooth, aplikasi RawBT, atau cetak biasa dari browser. Tanyakan dulu kecocokan merek printer Anda sebelum membeli.</p></details>
+      <details class="rv"><summary>Bagaimana kalau saya butuh bantuan memasang?</summary><p>Hubungi kami lewat kontak di bawah. Tuliskan langkah yang macet dan kami bantu arahkan.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="w">
+    <h2 class="rv">Rapikan bengkel Anda<br><span class="grad">mulai minggu ini.</span></h2>
+    <p class="lead rv" style="margin:0 auto 30px">Satu aplikasi untuk kasir, stok, servis, dan laporan.</p>
+    <a class="btn rv" href="#" data-beli>Pesan BengkelPro →</a>
+  </div>
+</section>
+
+<footer>
+  <p><b>BengkelPro</b> oleh APM Digital</p>
+  <p style="margin-top:6px">Kontak: <span id="kontak"></span></p>
+</footer>
+
+<div class="stick" id="stick"><a class="btn" href="#" data-beli>Pesan Sekarang →</a></div>
+
+<script>
+/* ===== ISI SEBELUM DIPAKAI ===== */
+var HARGA = 'Rp 000.000';       // harga Anda
+var LINK_BELI = '#';            // link checkout OrderHero
+var KONTAK = 'isi nomor WhatsApp atau email Anda';
+/* =============================== */
+document.getElementById('harga-teks').textContent = HARGA;
+document.getElementById('kontak').textContent = KONTAK;
+if (LINK_BELI !== '#') [].forEach.call(document.querySelectorAll('[data-beli]'), function (a) { a.href = LINK_BELI; });
+
+/* reveal saat scroll */
+var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .12 });
+[].forEach.call(document.querySelectorAll('.rv'), function (el) { io.observe(el); });
+
+/* nav, progress, tombol melayang */
+var nav = document.getElementById('nav'), prog = document.getElementById('prog'), stick = document.getElementById('stick'), frame = document.getElementById('frame');
+function onScroll() {
+  var y = window.scrollY, h = document.documentElement.scrollHeight - innerHeight;
+  nav.classList.toggle('sc', y > 30); prog.style.width = (y / h * 100) + '%'; stick.classList.toggle('on', y > 500);
+  if (frame && innerWidth > 700) { var r = Math.max(0, 9 - y / 40); frame.style.transform = 'rotateX(' + r + 'deg)'; }
+}
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+/* video: klik untuk putar */
+var vw = document.getElementById('vwrap'), vid = document.getElementById('vid');
+document.getElementById('play').onclick = function () { vid.muted = false; vid.play(); vw.classList.add('jalan'); vid.controls = true; };
+
+/* tab fitur */
+var F = [
+  { t: 'Kasir', img: 'kasir', h: 'Kasir yang cepat dan tidak salah hitung', l: ['Cari sparepart dengan nama, SKU, atau scan barcode', 'Diskon dengan batas sesuai peran', 'Tunai, transfer, QRIS, atau bayar nanti', 'Stok berkurang otomatis saat transaksi'] },
+  { t: 'Servis', img: 'servis', h: 'Servis tercatat per kendaraan', l: ['Ketik plat nomor, riwayat langsung muncul', 'Status antre, dikerjakan, selesai', 'Mekanik dan estimasi biaya per pekerjaan', 'Pelanggan tahu progres kendaraannya'] },
+  { t: 'Stok', img: 'stok', h: 'Stok sparepart selalu terpantau', l: ['Peringatan otomatis saat stok menipis atau habis', 'Kode barang (SKU) dibuat otomatis', 'Riwayat barang masuk dan keluar tercatat', 'Harga beli dan jual terpisah'] },
+  { t: 'Laporan', img: 'laporan', h: 'Omzet dan laba terlihat jelas', l: ['Grafik harian, mingguan, dan bulanan', 'Servis versus sparepart dalam satu tampilan', 'Komisi mekanik terhitung otomatis', 'Ekspor ke Excel atau PDF'] },
+  { t: 'Pelanggan', img: 'pelanggan', h: 'Kenali pelanggan setia Anda', l: ['Data pelanggan terkumpul dari transaksi', 'Beberapa kendaraan per pelanggan', 'Kartu member untuk pelanggan tetap', 'Kirim pengingat lewat WhatsApp'] },
+  { t: 'Dasbor', img: 'dasbor', h: 'Semua ringkasan dalam satu layar', l: ['Pendapatan hari ini', 'Servis yang sedang berjalan', 'Stok menipis dan pesanan WhatsApp baru', 'Beban kerja mekanik'] }
+];
+var tabs = document.getElementById('tabs'), panel = document.getElementById('panel');
+function pilih(i) {
+  [].forEach.call(tabs.children, function (b, j) { b.classList.toggle('on', i === j); });
+  var f = F[i];
+  panel.innerHTML = '<div class="txt"><h3 style="font-size:26px;line-height:1.2">' + f.h + '</h3><ul>' + f.l.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>' +
+    '<div class="shot frame" style="transform:none"><div class="bar"><i></i><i></i><i></i></div><img src="assets/' + f.img + '.webp" alt="' + f.t + '" loading="lazy" width="1200" height="750"></div>';
+}
+F.forEach(function (f, i) { var b = document.createElement('button'); b.className = 'tab'; b.textContent = f.t; b.onclick = function () { pilih(i); clearInterval(auto); }; tabs.appendChild(b); });
+pilih(0);
+var cur = 0, auto = setInterval(function () { cur = (cur + 1) % F.length; pilih(cur); }, 5000);
+
+/* kilau mengikuti kursor pada kartu */
+[].forEach.call(document.querySelectorAll('.fc'), function (c) { c.addEventListener('mousemove', function (e) { var r = c.getBoundingClientRect(); c.style.setProperty('--x', (e.clientX - r.left) + 'px'); c.style.setProperty('--y', (e.clientY - r.top) + 'px'); }); });
+</script>
+</body>
+</html>
