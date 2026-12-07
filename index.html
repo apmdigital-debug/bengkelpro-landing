@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BengkelPro — Aplikasi Kasir, Stok &amp; Servis untuk Bengkel</title>
-<meta name="description" content="Kasir, stok sparepart, riwayat servis per plat, nota WhatsApp dan laporan dalam satu aplikasi. Bayar sekali, tanpa langganan bulanan.">
+<meta name="description" content="Kasir, stok sparepart, riwayat servis per plat, nota WhatsApp dan laporan dalam satu aplikasi. Pilih beli putus atau bulanan.">
 <meta name="theme-color" content="#0b1220">
 <meta property="og:title" content="BengkelPro — Aplikasi Bengkel Lengkap">
-<meta property="og:description" content="Kasir, stok, servis, dan laporan bengkel dalam satu aplikasi. Bayar sekali.">
+<meta property="og:description" content="Kasir, stok, servis, dan laporan bengkel dalam satu aplikasi. Beli putus atau bulanan.">
 <meta property="og:image" content="assets/dasbor.webp">
 <style>
 :root{--bg:#0b1220;--bg2:#0f1a30;--ink:#0f172a;--tx:#e6ecf8;--mut:#9fb0cf;--line:rgba(255,255,255,.1);--pri:#3b82f6;--pri2:#1d4ed8;--acc:#fbbf24;--ok:#22c55e;--card:rgba(255,255,255,.05)}
@@ -121,7 +121,7 @@ nav .btn{padding:10px 20px;font-size:15px;border-radius:11px}
 
 /* harga */
 .harga{background:radial-gradient(700px 360px at 50% 0,rgba(59,130,246,.25),transparent 70%),var(--bg2)}
-.pbox{max-width:540px;margin:34px auto 0;border-radius:26px;padding:3px;background:linear-gradient(135deg,#60a5fa,#fbbf24,#60a5fa);background-size:200% 200%;animation:alir 5s linear infinite}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;max-width:900px;margin:34px auto 0}.plans .b{white-space:nowrap;font-size:clamp(28px,2.4vw,34px)}.plans .pbox{margin:0;max-width:none;position:relative}.tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:#fbbf24;color:#111;font-weight:800;font-size:12px;padding:4px 12px;border-radius:99px}.pbox{max-width:540px;margin:34px auto 0;border-radius:26px;padding:3px;background:linear-gradient(135deg,#60a5fa,#fbbf24,#60a5fa);background-size:200% 200%;animation:alir 5s linear infinite}
 @keyframes alir{to{background-position:200% 0}}
 .pin{background:#0d1626;border-radius:24px;padding:36px 30px;text-align:center}
 .pin .b{font-size:clamp(40px,8vw,58px);font-weight:900;letter-spacing:-.03em;margin:6px 0 4px}
@@ -253,19 +253,35 @@ footer{border-top:1px solid var(--line);padding:30px 20px;text-align:center;colo
 <section class="harga" id="harga">
   <div class="w" style="text-align:center">
     <span class="eyebrow rv">Penawaran</span>
-    <h2 class="rv">Bayar sekali. Pakai terus.</h2>
-    <div class="pbox rv"><div class="pin">
-      <div style="color:var(--mut)">Harga paket lengkap</div>
-      <div class="b grad" id="harga-teks">Rp 000.000</div>
-      <ul>
-        <li>Aplikasi BengkelPro lengkap + kode aktivasi</li>
-        <li>Panduan pemasangan langkah demi langkah</li>
-        <li>Tanpa biaya bulanan untuk aplikasinya</li>
-        <li>Data tersimpan di akun Google Anda sendiri</li>
-      </ul>
-      <a class="btn" href="#" data-beli>Pesan Sekarang →</a>
-      <p style="color:var(--mut);font-size:14px;margin-top:14px">Kode aktivasi dikirim lewat email setelah pembayaran terkonfirmasi.</p>
-    </div></div>
+    <h2 class="rv">Pilih paket yang cocok untuk bengkel Anda</h2>
+    <div class="plans">
+      <div class="pbox rv"><div class="pin">
+        <div class="tag">PALING HEMAT</div>
+        <div style="color:var(--mut)">Beli Putus</div>
+        <div class="b grad">Rp 2.500.000</div>
+        <div style="color:var(--mut);font-size:14px">sekali bayar</div>
+        <ul>
+          <li>Aplikasi BengkelPro lengkap + kode aktivasi</li>
+          <li>Panduan pemasangan langkah demi langkah</li>
+          <li>Tanpa biaya bulanan untuk aplikasinya</li>
+          <li>Data tersimpan di akun Google Anda sendiri</li>
+        </ul>
+        <a class="btn" href="#" data-beli data-paket="Beli Putus Rp 2.500.000">Pesan Beli Putus →</a>
+      </div></div>
+      <div class="pbox rv"><div class="pin">
+        <div style="color:var(--mut)">Bulanan</div>
+        <div class="b grad">Rp 100.000</div>
+        <div style="color:var(--mut);font-size:14px">per bulan</div>
+        <ul>
+          <li>Semua fitur BengkelPro</li>
+          <li>Panduan pemasangan langkah demi langkah</li>
+          <li>Mulai ringan, tanpa modal besar di awal</li>
+          <li>Data tersimpan di akun Google Anda sendiri</li>
+        </ul>
+        <a class="btn" href="#" data-beli data-paket="Bulanan Rp 100.000 per bulan">Pesan Bulanan →</a>
+      </div></div>
+    </div>
+    <p style="color:var(--mut);font-size:14px;margin-top:18px">Kode aktivasi dikirim lewat email setelah pembayaran terkonfirmasi.</p>
   </div>
 </section>
 
@@ -274,7 +290,7 @@ footer{border-top:1px solid var(--line);padding:30px 20px;text-align:center;colo
     <h2 class="rv" style="text-align:center">Pertanyaan yang sering muncul</h2>
     <div class="faq">
       <details class="rv"><summary>Saya tidak paham teknis, apakah bisa memasang sendiri?</summary><p>Panduan dibuat untuk orang awam dan berisi langkah salin-tempel. Anda tidak perlu menulis kode. Siapkan akun Google dan akun GitHub (gratis).</p></details>
-      <details class="rv"><summary>Apakah ada biaya bulanan?</summary><p>Tidak untuk aplikasinya. Layanan Google dan GitHub yang dipakai punya paket gratis. Pengiriman WhatsApp otomatis memakai layanan pihak ketiga (Fonnte) yang berbayar dan bersifat opsional.</p></details>
+      <details class="rv"><summary>Apakah ada biaya bulanan?</summary><p>Paket beli putus tidak ada biaya bulanan untuk aplikasinya. Paket bulanan Rp 100.000 per bulan. Layanan Google dan GitHub yang dipakai punya paket gratis. Pengiriman WhatsApp otomatis memakai layanan pihak ketiga (Fonnte) yang berbayar dan bersifat opsional.</p></details>
       <details class="rv"><summary>Satu kode bisa dipakai untuk berapa bengkel?</summary><p>Satu kode untuk satu bengkel dan tidak bisa dipindah ke bengkel lain.</p></details>
       <details class="rv"><summary>Bisa dipakai di HP?</summary><p>Bisa. Aplikasi dibuka lewat browser dan dapat dipasang ke layar utama HP seperti aplikasi biasa.</p></details>
       <details class="rv"><summary>Printer apa yang didukung?</summary><p>Printer thermal 58 mm dan 80 mm lewat Bluetooth, aplikasi RawBT, atau cetak biasa dari browser. Tanyakan dulu kecocokan merek printer Anda sebelum membeli.</p></details>
@@ -300,13 +316,13 @@ footer{border-top:1px solid var(--line);padding:30px 20px;text-align:center;colo
 
 <script>
 /* ===== ISI SEBELUM DIPAKAI ===== */
-var HARGA = 'Rp 000.000';       // harga Anda
-var LINK_BELI = '#';            // link checkout OrderHero
-var KONTAK = 'isi nomor WhatsApp atau email Anda';
+var HARGA = 'Rp 2.500.000';
+var LINK_BELI = '#';            // link checkout OrderHero (kosong = tombol memakai WhatsApp)
+var KONTAK = 'WhatsApp 0877-9388-7453 · apmdigital69@gmail.com';
+var WA = '6287793887453';
 /* =============================== */
-document.getElementById('harga-teks').textContent = HARGA;
 document.getElementById('kontak').textContent = KONTAK;
-if (LINK_BELI !== '#') [].forEach.call(document.querySelectorAll('[data-beli]'), function (a) { a.href = LINK_BELI; });
+[].forEach.call(document.querySelectorAll('[data-beli]'), function (a) { a.href = LINK_BELI !== '#' ? LINK_BELI : 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Halo APM Digital, saya mau pesan BengkelPro paket ' + (a.getAttribute('data-paket') || 'Beli Putus Rp 2.500.000')); a.target = '_blank'; a.rel = 'noopener'; });
 
 /* reveal saat scroll */
 var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .12 });
